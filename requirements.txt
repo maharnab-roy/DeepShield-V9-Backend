@@ -3,5 +3,6 @@ uvicorn==0.54.0
 python-multipart==0.0.33
 numpy==2.4.6
 Pillow==13.0.0
+--extra-index-url https://download.pytorch.org/whl/cpu
 torch==2.15.0
 torchvision==0.29.2
