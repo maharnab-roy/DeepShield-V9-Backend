@@ -1,3 +1,4 @@
+
 from pathlib import Path
 import io
 import logging
@@ -82,14 +83,28 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+
+# --------------------------------------------------
+# CORS CONFIGURATION
+# Supports Vite development and Android Capacitor
+# --------------------------------------------------
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
         "http://127.0.0.1:5173",
+        "https://localhost",
+        "http://localhost",
+        "capacitor://localhost",
+        "ionic://localhost",
     ],
+    allow_origin_regex=(
+        r"^(https?://localhost|capacitor://localhost|ionic://localhost)"
+        r"(:\d+)?$"
+    ),
     allow_credentials=False,
-    allow_methods=["GET", "POST"],
+    allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
 )
 
